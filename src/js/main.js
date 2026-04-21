@@ -7,7 +7,8 @@ const playBtn = document.getElementById("play-btn")
 const nextBtn = document.getElementById("next-btn")
 
 const audioElement = document.createElement('audio')
-audioElement.src = 'public/audio/star_imanu_remix.mp3'
+const srcArray = ['public/audio/star_imanu_remix.mp3', 'public/audio/tune.wav']
+audioElement.src = srcArray[1]
 audioElement.style.display = 'none'
 app.appendChild(audioElement)
 
@@ -26,10 +27,9 @@ function toggleAudioElement() {
     }
 }
 
-function listen(interval) {
+function listen(interval = 0.01) {
     setInterval(() => {
         analyser.getByteFrequencyData(dataArray)
-        console.log(dataArray)
         animate()
     }, interval);
 }
@@ -37,7 +37,7 @@ function listen(interval) {
 function animate() {
     dataArray.forEach((e, i) => {
         const bar = document.getElementById(`bar-${i}`)
-        bar.style.backgroundColor = `rgb(${e}, ${e / 4}, 0)`
+        bar.style.backgroundColor = `rgb(${e + 50}, ${e / 4}, 0)`
     });
 }
 
@@ -47,18 +47,18 @@ window.addEventListener('keydown', e => {
     const space = ' '
     if (e.key === space) {
         toggleAudioElement()
-        listen(10)
+        listen()
     }
 })
 
 playBtn.addEventListener('click', e => {
     toggleAudioElement()
-    listen(10)
+    listen()
 })
 
 const audioContext = new AudioContext()
 const analyser = audioContext.createAnalyser()
-analyser.fftSize = 2048
+analyser.fftSize = 1024
 const bufferLength = analyser.frequencyBinCount;
 const dataArray = new Uint8Array(bufferLength);
 
@@ -79,5 +79,3 @@ for (let i = 0, j = 0; i < window.innerWidth; i += (window.innerWidth / bufferLe
     bar.style.opacity = (i / window.innerWidth) * 0.8 + 0.2
     visualizer.appendChild(bar)
 }
-
-console.log(window.innerWidth, bufferLength)
