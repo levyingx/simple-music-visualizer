@@ -1,0 +1,9 @@
+{
+    "tabWidth": 4,
+    "useTabs": false,
+    "filepath": "c:/Users/levyf/OneDrive/Documentos/Coding/JavaScript/music-visualizer/.prettierrc",
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+    "semi": false,
+    "trailingComma": "es5"
+}

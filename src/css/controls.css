@@ -1,0 +1,33 @@
+#controls-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    padding: 1rem;
+    border-radius: 1.25rem;
+    background-image: var(--texture-denim);
+    overflow: hidden;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 2px 2px 6px rgba(20, 20, 20, 0.4);
+}
+
+#previous-btn:hover {
+    text-shadow: -40px 0 3rem rgba(255, 255, 255, 1), -40px 0 3rem rgba(255, 255, 255, 0.75);
+    opacity: 75%;
+}
+
+#play-btn:hover {
+    text-shadow: 0 0 3rem rgba(255, 255, 255, 1), 0 0 3rem rgba(255, 255, 255, 0.75);
+    opacity: 75%;
+}
+
+#next-btn:hover {
+    text-shadow: 40px 0 3rem rgba(255, 255, 255, 1), 40px 0 3rem rgba(255, 255, 255, 0.75);
+    opacity: 75%;
+}
